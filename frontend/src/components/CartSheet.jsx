@@ -24,7 +24,7 @@ const CartSheet = () => {
           <div className="flex-1 flex flex-col items-center justify-center px-6 text-center">
             <ShoppingBag className="w-12 h-12 text-gray-300 mb-3" />
             <p className="font-semibold">Your cart is empty</p>
-            <p className="text-sm text-gray-500 mt-1">Add items from any store to get started</p>
+            <p className="text-sm text-gray-500 mt-1">Add tools and hardware from any store to get started</p>
             <button onClick={() => setIsOpen(false)} className="ic-btn-primary px-5 py-2 mt-5">Start shopping</button>
           </div>
         ) : (

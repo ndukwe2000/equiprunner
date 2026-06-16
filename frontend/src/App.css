@@ -3,36 +3,31 @@
   background: #ffffff;
 }
 
-/* Instacart brand fonts */
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   color: #2C2E2F;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Hide scrollbar for horizontal carousels */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Smooth scroll */
 html { scroll-behavior: smooth; }
 
-/* Custom button press */
 .ic-press:active { transform: scale(0.97); }
 
-/* product card hover lift */
 .ic-card { transition: box-shadow .2s ease, transform .2s ease; }
 .ic-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
 
-/* Instacart green */
+/* EquipRunner brand colors - industrial orange + charcoal */
 :root {
-  --ic-green: #0AAD0A;
-  --ic-green-dark: #098A08;
-  --ic-orange: #FF7009;
-  --ic-cream: #FAF1E5;
+  --ic-green: #F96302;        /* primary (orange) */
+  --ic-green-dark: #D85400;   /* hover */
+  --ic-orange: #FFCB05;       /* accent yellow */
+  --ic-cream: #FFF4E8;
   --ic-text: #2C2E2F;
   --ic-muted: #6B6E72;
-  --ic-border: #E8E9EB;
+  --ic-border: #E5E7EB;
 }
 
 .ic-btn-primary {
@@ -44,7 +39,7 @@ html { scroll-behavior: smooth; }
 }
 .ic-btn-primary:hover { background: var(--ic-green-dark); }
 
-.ic-link { color: #0AAD0A; }
+.ic-link { color: #D85400; }
 .ic-link:hover { text-decoration: underline; }
 
 .ic-chip {
@@ -59,11 +54,10 @@ html { scroll-behavior: smooth; }
 .ic-chip:hover { background: #F6F7F8; }
 .ic-chip.active { background: #2C2E2F; color: #fff; border-color: #2C2E2F; }
 
-/* Hero gradient (soft cream) */
+/* Hero gradient (warm cream) */
 .ic-hero {
-  background: linear-gradient(135deg, #FAF1E5 0%, #FFE8D0 100%);
+  background: linear-gradient(135deg, #FFF4E8 0%, #FFE0C0 100%);
 }
 
-/* fade in */
 @keyframes ic-fade-in { from { opacity: 0; transform: translateY(6px);} to { opacity:1; transform:none;} }
 .ic-fade { animation: ic-fade-in .35s ease both; }

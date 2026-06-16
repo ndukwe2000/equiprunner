@@ -20,10 +20,10 @@ const Checkout = () => {
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
         <CheckCircle2 className="w-20 h-20 text-[#0AAD0A] mx-auto mb-6" />
         <h1 className="text-3xl font-extrabold">Order placed!</h1>
-        <p className="text-gray-600 mt-2">Your groceries will arrive in about 45 minutes.</p>
+        <p className="text-gray-600 mt-2">Your tools and hardware will arrive in about 90 minutes.</p>
         <div className="mt-8 bg-[#F6F7F8] rounded-2xl p-6 text-left">
           <p className="text-sm text-gray-500">Order number</p>
-          <p className="font-bold text-lg">#IC-{Math.floor(Math.random() * 9000000 + 1000000)}</p>
+          <p className="font-bold text-lg">#ER-{Math.floor(Math.random() * 9000000 + 1000000)}</p>
           <p className="text-sm text-gray-500 mt-3">Total charged</p>
           <p className="font-bold text-lg">${(summary.total + tip).toFixed(2)}</p>
         </div>
@@ -57,8 +57,8 @@ const Checkout = () => {
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center"><MapPin className="w-5 h-5 text-[#0AAD0A]" /></div>
               <div className="flex-1">
-                <p className="font-bold">Delivery address</p>
-                <p className="text-sm text-gray-600">123 Main Street, Apt 4B</p>
+                <p className="font-bold">Job-site delivery address</p>
+                <p className="text-sm text-gray-600">123 Construction Way</p>
                 <p className="text-sm text-gray-600">San Francisco, CA 94103</p>
               </div>
               <button className="text-sm font-semibold ic-link">Change</button>
@@ -73,8 +73,8 @@ const Checkout = () => {
                 <p className="font-bold mb-3">Delivery time</p>
                 <div className="grid grid-cols-3 gap-2">
                   {[
-                    { id: 'priority', label: 'Priority', sub: '30 min', extra: 2.99 },
-                    { id: 'standard', label: 'Standard', sub: '1 hour', extra: 0 },
+                    { id: 'priority', label: 'Priority', sub: '60 min', extra: 4.99 },
+                    { id: 'standard', label: 'Standard', sub: '90 min', extra: 0 },
                     { id: 'schedule', label: 'Schedule', sub: 'Pick time', extra: 0 },
                   ].map((o) => (
                     <button key={o.id} onClick={() => setDelivery(o.id)} className={`text-left p-3 rounded-xl border-2 transition-colors ${delivery === o.id ? 'border-[#0AAD0A] bg-[#F0FAF0]' : 'border-[var(--ic-border)] hover:border-gray-300'}`}>
@@ -90,8 +90,8 @@ const Checkout = () => {
 
           {/* Tip */}
           <div className="border border-[var(--ic-border)] rounded-2xl p-5">
-            <p className="font-bold mb-1">Shopper tip</p>
-            <p className="text-sm text-gray-600 mb-3">100% of your tip goes directly to your shopper.</p>
+            <p className="font-bold mb-1">Runner tip</p>
+            <p className="text-sm text-gray-600 mb-3">100% of your tip goes directly to your delivery runner.</p>
             <div className="flex flex-wrap gap-2">
               {[2, 3, 5, 7, 10].map((t) => (
                 <button key={t} onClick={() => setTip(t)} className={`ic-chip ${tip === t ? 'active' : ''}`}>${t}</button>
@@ -130,11 +130,11 @@ const Checkout = () => {
             <div className="flex justify-between"><span>Delivery</span><span>{summary.deliveryFee === 0 ? 'FREE' : `$${summary.deliveryFee.toFixed(2)}`}</span></div>
             <div className="flex justify-between"><span>Service fee</span><span>${summary.serviceFee.toFixed(2)}</span></div>
             <div className="flex justify-between"><span>Tax</span><span>${summary.tax.toFixed(2)}</span></div>
-            <div className="flex justify-between"><span>Shopper tip</span><span>${tip.toFixed(2)}</span></div>
+            <div className="flex justify-between"><span>Runner tip</span><span>${tip.toFixed(2)}</span></div>
             <div className="flex justify-between font-bold text-base border-t pt-2 mt-2"><span>Total</span><span>${finalTotal.toFixed(2)}</span></div>
           </div>
           <button onClick={place} className="w-full ic-btn-primary py-3 mt-5">Place order · ${finalTotal.toFixed(2)}</button>
-          <p className="text-xs text-gray-500 mt-3 text-center">By placing your order, you agree to the Instacart Terms.</p>
+          <p className="text-xs text-gray-500 mt-3 text-center">By placing your order, you agree to the EquipRunner Terms.</p>
         </aside>
       </div>
     </div>

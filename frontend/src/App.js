@@ -13,7 +13,7 @@ import { Toaster } from './components/ui/toaster';
 
 function App() {
   useEffect(() => {
-    document.title = 'Instacart · Groceries delivered in as fast as 1 hour';
+    document.title = 'EquipRunner · Tools & hardware delivered in as fast as 90 min';
   }, []);
 
   return (

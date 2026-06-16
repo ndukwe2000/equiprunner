@@ -1,11 +1,11 @@
 import React from 'react';
-import { Facebook, Instagram, Twitter, Youtube } from 'lucide-react';
+import { Facebook, Instagram, Twitter, Youtube, Wrench } from 'lucide-react';
 
 const cols = [
-  { title: 'Get to know us', items: ['About', 'Newsroom', 'Careers', 'Sustainability', 'Affiliates', 'Investor relations'] },
-  { title: 'Help', items: ['Help Center', 'Safety', 'Promotions & Discounts', 'Contact us', 'Accessibility', 'Bonuses & rebates'] },
-  { title: 'Become an Instacart user', items: ['Instacart+', 'Gift Cards', 'EBT SNAP', 'Senior Support Service', 'Refer a friend', 'Connected Stores'] },
-  { title: 'Become a partner', items: ['Drive & Deliver', 'Publish on Instacart', 'Connect with shoppers', 'Sell on Instacart', 'Become a shopper'] },
+  { title: 'Get to know us', items: ['About EquipRunner', 'Newsroom', 'Careers', 'Sustainability', 'Pro affiliates', 'Investor relations'] },
+  { title: 'Help', items: ['Help Center', 'Job-site safety', 'Promotions & Pro deals', 'Contact us', 'Accessibility', 'Returns & refunds'] },
+  { title: 'Become an EquipRunner user', items: ['EquipRunner+ Pro', 'Gift Cards', 'Bulk orders', 'Contractor support', 'Refer a foreman', 'Connected stores'] },
+  { title: 'Become a partner', items: ['Drive & Deliver', 'Publish your catalog', 'Connect with crews', 'Sell on EquipRunner', 'Become a runner'] },
 ];
 
 const Footer = () => (
@@ -26,9 +26,11 @@ const Footer = () => (
 
       <div className="mt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-[var(--ic-border)] pt-6">
         <div className="flex items-center gap-2">
-          <svg width="24" height="24" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#0AAD0A" /></svg>
-          <span className="font-bold text-lg">Instacart</span>
-          <span className="text-gray-500 text-sm ml-3">© 2024 Maplebear Inc. (a clone for demo)</span>
+          <div className="w-7 h-7 rounded-md bg-[#F96302] flex items-center justify-center">
+            <Wrench className="w-4 h-4 text-white" />
+          </div>
+          <span className="font-bold text-lg">EquipRunner</span>
+          <span className="text-gray-500 text-sm ml-3">© 2024 EquipRunner Inc. (demo clone, products via Home Depot pricing)</span>
         </div>
         <div className="flex items-center gap-4 text-gray-600">
           <Facebook className="w-5 h-5 cursor-pointer hover:text-black" />
