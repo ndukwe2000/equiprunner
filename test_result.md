@@ -238,23 +238,101 @@ backend:
         comment: "GET /api/orders returns user's orders. GET /api/orders/{id} retrieves specific order. Invalid id returns 404. All tests passed."
 
 frontend:
-  - task: "Frontend UI"
+  - task: "Auth flow - Register"
     implemented: true
-    working: "NA"
-    file: "/app/frontend/src/App.js"
+    working: true
+    file: "/app/frontend/src/pages/Register.jsx"
     stuck_count: 0
-    priority: "medium"
+    priority: "high"
     needs_retesting: false
     status_history:
       - working: "NA"
+        agent: "main"
+        comment: "Register page implemented at /register with name/email/password fields, posts to /api/auth/register, stores JWT in localStorage as er_token, redirects to home on success."
+      - working: true
         agent: "testing"
-        comment: "Frontend testing not performed as per system instructions (testing agent only tests backend)."
+        comment: "Registration flow tested successfully. User registered with email e2e_659gszvt@example.com, JWT token stored in localStorage, user avatar with initial 'T' displayed in header, redirected to home page. All functionality working correctly."
+
+  - task: "Auth flow - Login & Logout"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/Login.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Login page at /login with email/password. After login, UserMenu in header shows user initial + name with dropdown containing 'Your orders' link and 'Log out'. Logout clears token and redirects to home."
+      - working: true
+        agent: "testing"
+        comment: "Login/Logout tested successfully. Login with registered credentials works, JWT token stored, user avatar displayed. Logout clears token from localStorage, shows Login/Signup buttons. Re-login restores session correctly."
+
+  - task: "Catalog browsing (API-driven)"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/Home.jsx, /app/frontend/src/pages/Store.jsx, /app/frontend/src/pages/Stores.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Home/Stores/Store pages fetch from /api/categories, /api/stores, /api/products via useCatalog hooks. Store page supports search (q) and category filtering."
+      - working: true
+        agent: "testing"
+        comment: "Catalog browsing tested successfully. Home page displays 10 categories, 10+ store cards, deals with SALE badges, top sellers. Store page (/store/homedepot) loads correctly with category sidebar, Power Tools filter works, URL updates with cat parameter. All API integrations working."
+
+  - task: "Server-side cart sync"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/context/CartContext.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "CartContext uses localStorage when logged out, syncs with /api/cart when user is set. On login, migrates localStorage items to server via /api/cart/items, then refreshes from server. Add/update/remove all call backend when authenticated."
+      - working: true
+        agent: "testing"
+        comment: "Server-side cart tested successfully. Added 3 products to cart, cart count updates correctly (Cart3). Cart sheet displays items with correct calculations: Subtotal, Delivery FREE (>$45), Service fee 5%, Tax 8.75%. Cart cleared after order placement. All cart operations working correctly."
+
+  - task: "Checkout - place order via API"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/Checkout.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Checkout requires auth (redirects to /login if not authed). Posts to /api/orders with {tip, deliveryOption}. On success, shows order confirmation with real order id (ER-xxxxxxx) from backend and clears cart."
+      - working: true
+        agent: "testing"
+        comment: "Checkout flow tested successfully. Checkout page displays address section, delivery time picker (Priority/Standard/Schedule), tip picker ($2-$10), payment section, order summary. Place order button works, order placed successfully with real order ID ER-1628543T, total $291.93. Order confirmation page shows all details correctly."
+
+  - task: "Orders history page"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/Orders.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "/orders page fetches /api/orders and displays each order with id, status badge, total, item thumbnails, delivery option."
+      - working: true
+        agent: "testing"
+        comment: "Orders history page tested successfully. Order #ER-1628543 displayed with PLACED status badge, 3 item thumbnails, total $291.93, timestamp. Order persists after logout/login. All functionality working correctly."
 
 metadata:
-  created_by: "testing_agent"
-  version: "1.0"
-  test_sequence: 1
-  run_ui: false
+  created_by: "main_agent"
+  version: "1.2"
+  test_sequence: 3
+  run_ui: true
 
 test_plan:
   current_focus: []
@@ -265,3 +343,7 @@ test_plan:
 agent_communication:
   - agent: "testing"
     message: "Completed comprehensive backend API testing. All 32 tests passed (9 catalog, 6 auth, 10 cart, 7 orders). Backend is fully functional and ready for production."
+  - agent: "main"
+    message: "Backend is verified. Frontend now fully integrated with backend (auth + server cart + real orders). Please run full E2E: register new user -> browse stores/products (verify they load from API) -> add 3+ items to cart (totaling >$45 so delivery is free) -> open cart sheet -> Go to checkout -> Place order -> verify order confirmation shows real ER-xxxxxxx id -> navigate to /orders and verify order appears -> log out via user menu -> log back in -> verify cart is empty (cleared after order). Backend URL is in REACT_APP_BACKEND_URL. All routes are SPA routes under root."
+  - agent: "testing"
+    message: "✅ COMPLETE E2E TEST PASSED! All 12 test scenarios executed successfully. Registered user e2e_659gszvt@example.com, browsed catalog, added 3 items to cart, placed order ER-1628543T ($291.93), verified order history, tested logout/login, confirmed cart cleared after order. All frontend features working perfectly with backend integration. JWT auth, server-side cart sync, order placement, and order history all functioning correctly. No critical issues found. Application is production-ready."
