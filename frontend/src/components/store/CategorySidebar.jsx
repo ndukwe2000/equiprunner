@@ -1,7 +1,6 @@
 import React from 'react';
-import { categories } from '../../mock';
 
-const CategorySidebar = ({ activeCat, onSelect }) => (
+const CategorySidebar = ({ categories = [], activeCat, onSelect }) => (
   <aside className="hidden lg:block w-60 shrink-0 sticky top-24 self-start">
     <h3 className="font-bold text-base mb-3">Categories</h3>
     <ul className="space-y-1">

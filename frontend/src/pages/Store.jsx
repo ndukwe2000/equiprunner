@@ -1,11 +1,11 @@
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
-import { getStoreById, getStoreProducts, categories } from '../mock';
 import ProductCard from '../components/ProductCard';
 import StoreHeader from '../components/store/StoreHeader';
 import CategorySidebar from '../components/store/CategorySidebar';
 import CategoryChips from '../components/store/CategoryChips';
-import { Search } from 'lucide-react';
+import { Search, Loader2 } from 'lucide-react';
+import { useStore, useProducts, useCategories } from '../hooks/useCatalog';
 
 const Store = () => {
   const { storeId } = useParams();
@@ -13,10 +13,10 @@ const Store = () => {
   const [activeCat, setActiveCat] = useState(() => params.get('cat') || 'all');
   const [q, setQ] = useState(() => params.get('q') || '');
 
-  const store = getStoreById(storeId);
-  const all = useMemo(() => getStoreProducts(storeId), [storeId]);
+  const { data: store, loading: storeLoading, error } = useStore(storeId);
+  const { data: categories } = useCategories();
+  const { data: products, loading: productsLoading } = useProducts({ storeId });
 
-  // Sync URL with state
   useEffect(() => {
     setParams(
       (prev) => {
@@ -32,19 +32,22 @@ const Store = () => {
   const onSelectCat = useCallback((id) => setActiveCat(id), []);
   const onSearch = useCallback((e) => setQ(e.target.value), []);
 
-  if (!store) {
+  const filtered = useMemo(() => products.filter(
+    (p) => (activeCat === 'all' || p.categoryId === activeCat) && (!q || p.name.toLowerCase().includes(q.toLowerCase()))
+  ), [products, activeCat, q]);
+
+  if (storeLoading) {
+    return <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-[#F96302]" /></div>;
+  }
+  if (error || !store) {
     return <div className="p-10 text-center">Store not found. <Link to="/" className="ic-link">Back home</Link></div>;
   }
-
-  const filtered = all.filter(
-    (p) => (activeCat === 'all' || p.categoryId === activeCat) && (!q || p.name.toLowerCase().includes(q.toLowerCase()))
-  );
 
   return (
     <div>
       <StoreHeader store={store} />
       <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-6 flex gap-6">
-        <CategorySidebar activeCat={activeCat} onSelect={onSelectCat} />
+        <CategorySidebar categories={categories} activeCat={activeCat} onSelect={onSelectCat} />
         <div className="flex-1 min-w-0">
           <div className="flex flex-col gap-3 mb-5">
             <div className="relative max-w-xl">
@@ -56,17 +59,21 @@ const Store = () => {
                 className="w-full bg-[#F6F7F8] focus:bg-white border border-transparent focus:border-[var(--ic-green)] focus:ring-2 focus:ring-[var(--ic-green)] outline-none rounded-full pl-11 pr-4 py-2.5 text-sm"
               />
             </div>
-            <CategoryChips activeCat={activeCat} onSelect={onSelectCat} />
+            <CategoryChips categories={categories} activeCat={activeCat} onSelect={onSelectCat} />
           </div>
 
-          <ProductResults activeCat={activeCat} q={q} filtered={filtered} onSelectCat={onSelectCat} />
+          {productsLoading ? (
+            <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-[#F96302]" /></div>
+          ) : (
+            <ProductResults activeCat={activeCat} q={q} filtered={filtered} categories={categories} onSelectCat={onSelectCat} />
+          )}
         </div>
       </div>
     </div>
   );
 };
 
-const ProductResults = ({ activeCat, q, filtered, onSelectCat }) => {
+const ProductResults = ({ activeCat, q, filtered, categories, onSelectCat }) => {
   if (activeCat === 'all' && !q) {
     const grouped = categories
       .map((c) => ({ cat: c, items: filtered.filter((p) => p.categoryId === c.id) }))

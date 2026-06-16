@@ -1,6 +1,7 @@
 import React from 'react';
+import { Loader2 } from 'lucide-react';
 
-const OrderSummary = ({ items, summary, tip, total, onPlace }) => (
+const OrderSummary = ({ items, summary, tip, total, onPlace, placing }) => (
   <aside className="lg:sticky lg:top-24 self-start border border-[var(--ic-border)] rounded-2xl p-5 h-fit">
     <h3 className="font-bold mb-4">Order summary</h3>
     <div className="max-h-56 overflow-y-auto space-y-3 mb-4 pr-1">
@@ -23,7 +24,14 @@ const OrderSummary = ({ items, summary, tip, total, onPlace }) => (
       <div className="flex justify-between"><span>Runner tip</span><span>${tip.toFixed(2)}</span></div>
       <div className="flex justify-between font-bold text-base border-t pt-2 mt-2"><span>Total</span><span>${total.toFixed(2)}</span></div>
     </div>
-    <button onClick={onPlace} className="w-full ic-btn-primary py-3 mt-5">Place order · ${total.toFixed(2)}</button>
+    <button
+      onClick={onPlace}
+      disabled={placing}
+      className="w-full ic-btn-primary py-3 mt-5 disabled:opacity-60 flex items-center justify-center gap-2"
+    >
+      {placing && <Loader2 className="w-4 h-4 animate-spin" />}
+      {placing ? 'Placing order...' : `Place order · $${total.toFixed(2)}`}
+    </button>
     <p className="text-xs text-gray-500 mt-3 text-center">By placing your order, you agree to the EquipRunner Terms.</p>
   </aside>
 );
